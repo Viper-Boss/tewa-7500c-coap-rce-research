@@ -35,6 +35,24 @@ CoAP RCE (UDP 5683, 无认证)
                                  └─> tr69c 存活但 ACS 连接数 = 0, 监控断供
 ```
 
+## 固件镜像（Release 下载）
+
+完整固件 dump 已放在 [Releases · firmware-v1](https://github.com/Viper-Boss/tewa-7500c-coap-rce-research/releases/tag/firmware-v1)：
+
+| 文件 | 内容 | 大小 |
+|---|---|---|
+| `mtd0.bin` | bootloader (u-boot) | 512KB |
+| `mtd1/2.bin` | kernel A/B | 1MB ×2 |
+| `mtd3/4.bin` | u-boot 环境 | 512KB ×2 |
+| `mtd5/6.bin` | rootfs A/B (squashfs) | 10MB ×2 |
+| `mtd7/8.bin` | data A/B 分区 | 73MB ×2 |
+| `mtd9.bin` | 出厂参数区 | 512KB |
+| `ubiblock0_0.rootfs.bin` | 主 rootfs (squashfs, 58MB) | 58MB |
+| `ubiblock0_1.overlay.bin` | overlay 卷 | 1.3MB |
+| `cmcc_app.tar` | OSGi Java 应用全量 jar (cmcc_app) | 20MB |
+
+**隐私处理**：含设备特定数据的分区**不上传**——配置卷（mtd10 内含 WiFi/账号配置，明文）、`/config/work` 配置快照（全量凭据明文）、出厂/日志目录（SN/MAC/宽带信息）。所有上传文件均通过设备标识（SN/MAC/宽带账号/全部密码）二进制级扫描确认零命中。研究者可用 `scripts/ont_privacy_dump.py` 在自有设备上提取这些排除项。
+
 ## 一键脚本
 
 ```bash
