@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+backup/
+*.json
+*.bin
+*.tar
+*.xml
+*.log
+c2_cmd.txt
+c2_out.log
